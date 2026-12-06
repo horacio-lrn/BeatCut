@@ -14,7 +14,7 @@ Plugin para Adobe Premiere Pro (Windows, versión 2026) que analiza una pista mu
 - ⏳ Fase 5: interfaz del panel
 - ⏳ Fase 6: empaquetado instalable y release
 
-Aún no hay un plugin instalable. Los builds de prueba se generarán cuando exista el panel (Fase 5).
+Aún no hay un plugin instalable. Los builds de prueba se generarán cuando exista el panel (Fase 5). Mientras tanto, consulta [`INSTALACION.md`](INSTALACION.md) para ver el proceso previsto.
 
 ## Desarrollo
 
