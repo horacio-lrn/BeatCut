@@ -31,10 +31,10 @@ Por tanto, **un corte "real" en la secuencia actual solo es posible con workarou
 
 ## 3. Detección de audio
 
-- En UXP no hay acceso directo a las muestras de audio de la secuencia. Hay que exportar la pista musical a WAV con la API de exportación (`Exporter`) y analizar ese archivo.
-- El análisis (BPM, beats, transitorios, kicks/snares, intensidad) se hace mejor con librosa en Python que en JavaScript dentro del panel.
-- **Decisión propuesta:** motor de análisis en Python (librosa + numpy), empaquetado como ejecutable con PyInstaller para que el usuario no tenga que instalar Python. El panel UXP se encarga de la interfaz y de la orquestación.
-- **Pendiente de verificar:** si un panel UXP en Premiere 26 puede lanzar un ejecutable externo. La versión 26.2 añadió soporte para complementos híbridos con código nativo, que podría servir de alternativa.
+- En UXP no hay acceso directo a las muestras de audio de la secuencia. Hay que exportar la pista musical a WAV con la API de exportación (`Exporter`) y leer ese archivo.
+- **Motor de análisis en JavaScript dentro del panel.** Motivo: UXP no puede pasar parámetros a un proceso externo ni leer su salida. La documentación oficial de `shell.openPath` y `launchProcess` solo permite abrir archivos, sin argumentos y sin captura de salida, con un diálogo de consentimiento en cada lanzamiento. Un motor en Python tendría que comunicarse por archivos intermedios y pediría instalar Python, así que se descarta.
+- Consecuencia: la precisión será algo menor que la de librosa, lo que la especificación ya contempla al exigir corrección manual. Para la v1 (BPM y beats principales, sin kicks ni snares) basta con un análisis de energía/flujo espectral y autocorrelación.
+- **Pendiente de verificar:** que UXP puede leer un WAV de varios minutos como binario (`ArrayBuffer`) sin problemas de memoria, y que `Exporter` puede generar ese WAV desde el panel.
 
 ## 4. Resumen de decisiones
 
@@ -42,7 +42,7 @@ Por tanto, **un corte "real" en la secuencia actual solo es posible con workarou
 |---|---|---|
 | Plataforma | Windows 11 | Confirmado por el usuario |
 | Versión de Premiere | 2026 (26.x) | Confirmado por el usuario |
-| Motor de beats | Python + librosa, empaquetado con PyInstaller | Pendiente de verificar la ejecución desde UXP |
+| Motor de beats | JavaScript dentro del panel UXP (sin dependencias externas) | Decidido. Antes se propuso Python, pero UXP no permite pasar argumentos ni leer la salida de un proceso externo |
 | Aplicar cortes | Opción C: secuencia nueva importada desde XML | **Decidido por el usuario** |
 | Alcance v1 | AUTO SYNC y STRONG BEATS, BPM y beats, sin CINEMATIC/CUSTOM ni kicks/snares | Confirmado por el usuario |
 
