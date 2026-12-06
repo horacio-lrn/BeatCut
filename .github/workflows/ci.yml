@@ -30,8 +30,12 @@ jobs:
           if [[ "$GITHUB_REF" != refs/tags/v* ]]; then VERSION="dev-${GITHUB_SHA::7}"; fi
           mkdir -p dist/beatcut
           cp -r plugin/. dist/beatcut/
-          cp README.md dist/beatcut/ 2>/dev/null || true
+          cp INSTALACION.md dist/beatcut/
+          cp README.md dist/beatcut/
           cp -r docs dist/beatcut/docs
+          # Comprobación: el paquete debe contener el manifiesto y la guía de instalación.
+          test -f dist/beatcut/manifest.json
+          test -f dist/beatcut/INSTALACION.md
           (cd dist && 7z a -tzip "beatcut-${VERSION}.zip" beatcut >/dev/null)
           echo "PACKAGE=dist/beatcut-${VERSION}.zip" >> "$GITHUB_ENV"
 
