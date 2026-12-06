@@ -192,7 +192,7 @@ export function analyzeAudio(samples, sampleRate, options = {}) {
 
   const tempo = estimateTempo(envelope, frameRate, opts);
   if (!tempo) {
-    return { bpm: null, duration, frameRate, beats: [] };
+    return { bpm: null, duration, frameRate, beats: [], envelope };
   }
 
   const period = (60 * frameRate) / tempo.bpm;
@@ -222,5 +222,6 @@ export function analyzeAudio(samples, sampleRate, options = {}) {
     duration,
     frameRate,
     beats,
+    envelope,
   };
 }

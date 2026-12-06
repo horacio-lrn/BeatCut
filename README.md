@@ -4,17 +4,17 @@ Plugin para Adobe Premiere Pro (Windows, versión 2026) que analiza una pista mu
 
 ## Estado
 
-**En desarrollo — Fase 2 (motor de detección de beats).**
+**Plugin en fase de prueba.** Hay un build instalable (zip con el manifiesto UXP), pero la integración con Premiere Pro todavía no se ha ejecutado dentro del programa.
 
 - ✅ Fase 0: análisis técnico de la API de Premiere Pro — [`docs/fase0-analisis-tecnico.md`](docs/fase0-analisis-tecnico.md)
 - ✅ Fase 1: arquitectura — [`docs/arquitectura.md`](docs/arquitectura.md)
-- 🔄 Fase 2: motor de beats en JavaScript (BPM y beats de tempo constante, con pruebas sintéticas)
-- ⏳ Fase 3: integración con Premiere Pro (exportar audio, generar secuencia nueva)
-- ⏳ Fase 4: planificador de cortes y generador de XML
-- ⏳ Fase 5: interfaz del panel
-- ⏳ Fase 6: empaquetado instalable y release
+- ✅ Fase 2: motor de beats (BPM, beats, fuerza), probado con pistas sintéticas
+- 🔄 Fase 3: integración con Premiere Pro — código escrito, **pendiente de prueba en Premiere** ([`docs/fase3-verificacion.md`](docs/fase3-verificacion.md))
+- ✅ Fase 4: planificador de cortes y generador de FCP XML, probados automáticamente
+- ✅ Fase 5: panel UXP con controles, forma de onda y previsualización
+- 🔄 Fase 6: empaquetado y CI (build en cada push, release en cada tag `v*`)
 
-Aún no hay un plugin instalable. Los builds de prueba se generarán cuando exista el panel (Fase 5). Mientras tanto, consulta [`INSTALACION.md`](INSTALACION.md) para ver el proceso previsto.
+Para instalarlo, consulta [`INSTALACION.md`](INSTALACION.md).
 
 ## Desarrollo
 

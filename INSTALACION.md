@@ -1,28 +1,34 @@
 # Instalación de BeatCut
 
-> **Estado actual:** BeatCut todavía no es instalable en Premiere Pro. El panel de la interfaz se implementará en la Fase 5, y el paquete de instalación se generará después. Esta guía describe el proceso previsto y se actualizará cuando exista un build real.
+> **Aviso:** BeatCut es un plugin en fase de prueba. Las partes que dependen de Premiere Pro no se han ejecutado todavía dentro del programa. Consulta [`docs/fase3-verificacion.md`](docs/fase3-verificacion.md) para ver qué está verificado y qué no.
 
 ## Requisitos
 
 - Windows 11.
-- Adobe Premiere Pro 2026 (versión 26.x o superior).
-- Adobe UXP Developer Tool (UDT), la herramienta oficial de Adobe para cargar e instalar plugins UXP.
+- Adobe Premiere Pro 2026 (versión 26.x).
+- Adobe UXP Developer Tool (UDT), la herramienta oficial de Adobe para cargar plugins UXP.
+- Un archivo de música en formato **WAV** (los MP3 y AAC no son compatibles en esta versión).
 
-## Opción 1: instalar un build descargado (previsto)
+## Opción 1: instalar un build descargado
 
-Cuando haya releases:
-
-1. Ve a la sección **Releases** del repositorio en GitHub y descarga el archivo `beatcut-<versión>.zip`.
-2. Descomprímelo en una carpeta de tu equipo.
+1. Ve a la sección **Releases** del repositorio y descarga `beatcut-<versión>.zip`. En cada push a `main` también hay un build de prueba en la pestaña **Actions**, en el artefacto `beatcut-build`.
+2. Descomprime el zip en una carpeta de tu equipo, por ejemplo `C:\BeatCut\`.
 3. Abre **Adobe UXP Developer Tool**.
-4. Añade el plugin desde el archivo `manifest.json` de la carpeta descomprimida y cárgalo.
-5. Abre Premiere Pro y busca BeatCut en el menú de **Plugins** (o en **Ventana**, según la versión).
+4. Pulsa **Add Plugin** y selecciona el archivo `manifest.json` de la carpeta `beatcut`.
+5. Pulsa **Load** en el plugin.
+6. Abre Premiere Pro. El panel **BeatCut** debería aparecer en **Ventana → Extensiones** (la ruta exacta puede variar según la versión).
 
-> Los pasos exactos de UDT y el formato de instalación (carpeta o paquete `.ccx`) se confirmarán en la Fase 5, al tener el panel funcionando.
+> Si UDT no permite cargar el plugin o Premiere no muestra el panel, anota el mensaje de error y revisa la sección de problemas frecuentes.
 
-## Opción 2: desarrollo desde el código fuente
+## Uso básico
 
-Para probar el motor de detección sin Premiere:
+1. Abre una secuencia en Premiere con uno o más clips de vídeo.
+2. En el panel BeatCut, pulsa **Elegir WAV…** y selecciona la canción.
+3. Pulsa **Analizar**. Revisa los beats en la forma de onda.
+4. Elige el modo de corte y pulsa **Previsualizar**.
+5. Pulsa **Crear secuencia**. BeatCut añade una secuencia nueva al proyecto con los cortes. La secuencia original no se modifica.
+
+## Desarrollo desde el código fuente
 
 ```bash
 git clone https://github.com/horacio-lrn/BeatCut.git
@@ -30,13 +36,15 @@ cd BeatCut
 npm test
 ```
 
-Requisito: Node.js 18 o superior. Las pruebas usan audio sintético y no necesitan Premiere.
+Requisito: Node.js 18 o superior. Las pruebas no necesitan Premiere.
 
 ## Problemas frecuentes
 
-- **Premiere no muestra el plugin:** comprueba que la versión de Premiere sea la 26.x o superior y que el plugin esté cargado en UDT.
-- **Las pruebas fallan:** asegúrate de tener Node.js 18 o superior (`node --version`).
+- **Premiere no muestra el panel:** comprueba que la versión sea 26.x y que el plugin esté cargado en UDT.
+- **"No hay clips de vídeo que cortar":** la secuencia activa debe tener al menos un clip de vídeo.
+- **"La secuencia activa no tiene…" o errores de exportación:** anota el mensaje completo; es información necesaria para la fase de prueba.
+- **Las pruebas fallan:** revisa que tengas Node.js 18 o superior (`node --version`).
 
 ## Desinstalar
 
-Quita el plugin desde UDT. Si lo instalaste como paquete, también puedes desinstalarlo desde Creative Cloud. Esta sección se confirmará en la Fase 5.
+Quita el plugin desde UDT. Las secuencias que BeatCut haya creado siguen en el proyecto: elimínalas a mano desde Premiere si no las quieres.
